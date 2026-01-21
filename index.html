@@ -1,0 +1,83 @@
+!DOCTYPE html
+html lang=tr
+head
+meta charset=UTF-8
+titleSYSTEM BREACHtitle
+style
+html,body{
+  margin0; padding0; height100%;
+  background#000; color#00ff00;
+  font-family Consolas, monospace;
+  overflowhidden;
+}
+#screen{ padding20px; white-spacepre-line; }
+.red{ color#ff3333; }
+.big{ font-size28px; font-weightbold; }
+.flash{ animationflash .6s infinite; }
+@keyframes flash{50%{opacity.2}}
+style
+head
+body
+
+div id=screendiv
+
+audio id=beep
+  source src=httpsactions.google.comsoundsv1alarmsbeep_short.ogg type=audioogg
+audio
+
+script
+const s = document.getElementById(screen);
+const beep = document.getElementById(beep);
+
+const lines = [
+ Initializing remote session...,
+ Target OS Windows 1011,
+ IP resolved.,
+ Firewall BYPASSED,
+ Privilege escalation...,
+ ADMIN ACCESS GRANTED,
+ Injecting kernel module...,
+ Encrypting disk C,
+ Uploading documents...,
+,
+!!! SECURITY ALERT !!!,
+DO NOT CLOSE THIS WINDOW,
+,
+];
+
+let i=0;
+function write(){
+  if(ilines.length){
+    s.innerHTML += lines[i++] + n;
+    beep.play().catch(()={});
+    setTimeout(write, 350);
+  } else {
+    countdown(5);
+  }
+}
+function countdown(n){
+  if(n0){
+    s.innerHTML += `nSYSTEM LOCK IN ${n}...n`;
+    beep.play().catch(()={});
+    setTimeout(()=countdown(n-1), 800);
+  } else {
+    reveal();
+  }
+}
+function reveal(){
+  s.innerHTML = `
+span class=red big flash😂 ŞAKAYDI!span
+
+Hiçbir şey hacklenmedi.
+Bu sadece GÖRSEL bir şakaydı.
+Rahat ol 😄
+`;
+}
+write();
+
+ Tam ekran illüzyonu
+document.documentElement.requestFullscreen.();
+script
+
+body
+html
